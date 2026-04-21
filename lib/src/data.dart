@@ -4864,7 +4864,7 @@ const List<IntlCountryData> countries = [
     flag: "🇳🇿",
     codeAlpha2: "NZ",
     telephoneCode: "64",
-    telephoneMinLength: 9,
+    telephoneMinLength: 8,
     telephoneMaxLength: 10,
   ),
   IntlCountryData(

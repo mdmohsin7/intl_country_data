@@ -113,12 +113,12 @@ void main() {
   });
 
   test('Country Test: Pitcairn', () {
+    // +64 with 8 digits is ambiguous: matches both NZ (landlines) and Pitcairn.
     final countries = IntlCountryData.fromTelephoneNumber('+64${fakeNsn(8)}');
     expect(countries, isNotEmpty);
-    expect(countries.length, equals(1));
-    if (countries.length == 1) {
-      expect(countries.first.codeAlpha2, equals('PN'));
-    }
+    final codes = countries.map((c) => c.codeAlpha2).toSet();
+    expect(codes, contains('PN'));
+    expect(codes, contains('NZ'));
   });
   test('Country Test: Croatia', () {
     final countries = IntlCountryData.fromTelephoneNumber('+385${fakeNsn(9)}');

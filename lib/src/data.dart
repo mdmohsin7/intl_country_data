@@ -2103,8 +2103,8 @@ const List<IntlCountryData> countries = [
     flag: "🇪🇪",
     codeAlpha2: "EE",
     telephoneCode: "372",
-    telephoneMinLength: 10,
-    telephoneMaxLength: 10,
+    telephoneMinLength: 7,
+    telephoneMaxLength: 8,
   ),
   IntlCountryData(
     name: "Ethiopia",

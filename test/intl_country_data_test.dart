@@ -208,6 +208,25 @@ void main() {
     }
   });
 
+  test('Country Test: Estonia', () {
+    // Estonian subscriber numbers are 7-8 digits (libphonenumber EE: mobile
+    // [7, 8], fixedLine [7]). The entry previously required exactly 10, so no
+    // real Estonian number could validate.
+    final countries7 = IntlCountryData.fromTelephoneNumber('+372${fakeNsn(7)}');
+    expect(countries7, isNotEmpty);
+    if (countries7.length == 1) {
+      expect(countries7.first.codeAlpha2, equals('EE'));
+    }
+    final countries8 = IntlCountryData.fromTelephoneNumber('+372${fakeNsn(8)}');
+    expect(countries8, isNotEmpty);
+    if (countries8.length == 1) {
+      expect(countries8.first.codeAlpha2, equals('EE'));
+    }
+    final ee = IntlCountryData.fromCountryCodeAlpha2('EE');
+    expect(ee.telephoneMinLength, equals(7));
+    expect(ee.telephoneMaxLength, equals(8));
+  });
+
   test('Country Test: Finland', () {
     final countries = IntlCountryData.fromTelephoneNumber('+358${fakeNsn(9)}');
     expect(countries, isNotEmpty);
